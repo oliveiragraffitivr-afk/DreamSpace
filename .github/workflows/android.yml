@@ -1,18 +1,17 @@
 
-name: Build Dream Space APK
+name: Build Dream Space
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout project
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -21,18 +20,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Build APK
+        uses: gradle/gradle-build-action@v3
         with:
           gradle-version: '8.7'
-
-      - name: Build Dream Space
-        run: gradle assembleDebug
+          arguments: assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
