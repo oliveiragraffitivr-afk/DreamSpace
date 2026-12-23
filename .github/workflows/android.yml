@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Dream_Space_GitHub_Build
 
     steps:
       - name: Checkout
@@ -30,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Dream-Space-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Dream_Space_GitHub_Build/app/build/outputs/apk/debug/app-debug.apk
